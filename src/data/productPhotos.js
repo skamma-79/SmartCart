@@ -1,0 +1,37 @@
+const photo = (name) => `/images/catalog/${name}`;
+
+const productPhotos = {
+  "food-01": photo("food-salad.webp"),
+  "food-02": photo("food-table.webp"),
+  "food-03": photo("food-rice.webp"),
+  "food-04": photo("food-dish.webp"),
+  "food-05": photo("food-salad.webp"),
+  "food-06": photo("food-pizza.webp"),
+  "food-07": photo("food-burger.webp"),
+  "food-08": photo("food-burger.webp"),
+  "food-09": photo("food-fries.webp"),
+  "food-11": photo("food-noodles.webp"),
+  "food-12": photo("food-dumplings.webp"),
+  "food-15": photo("food-dessert.webp"),
+  "food-16": photo("food-dessert.webp"),
+  "food-17": photo("food-bakery.webp"),
+  "food-18": photo("food-dessert.webp"),
+  "qc-01": photo("qc-produce.webp"),
+  "qc-02": photo("qc-fruit.webp"),
+  "qc-03": photo("qc-produce.webp"),
+  "qc-05": photo("qc-produce.webp"),
+  "qc-13": photo("nutella-3017620422003.jpg"),
+  "qc-14": photo("food-table.webp"),
+  "life-01": photo("lifestyle-knit.webp"),
+  "life-02": photo("lifestyle-shirt.webp"),
+  "life-04": photo("lifestyle-sneakers.webp"),
+  "life-06": photo("lifestyle-headphones.webp"),
+  "life-07": photo("lifestyle-earbuds.webp"),
+  "life-08": photo("lifestyle-watch.webp"),
+  "life-11": photo("lifestyle-skincare.webp"),
+  "life-12": photo("lifestyle-beauty.webp"),
+  "life-13": photo("lifestyle-beauty.webp"),
+  "life-18": photo("lifestyle-sunglasses.webp"),
+};
+
+export default productPhotos;

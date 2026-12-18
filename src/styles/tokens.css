@@ -1,0 +1,57 @@
+
+/* =================================
+   SMARTCART DESIGN TOKENS
+   ================================= */
+
+:root {
+  --color-white: #fff;
+  --color-black: #17151b;
+  --color-gray-50: #faf9f7;
+  --color-gray-100: #f4f1ed;
+  --color-gray-200: #e9e4df;
+  --color-gray-500: #817a75;
+  --color-gray-700: #4a4542;
+  --color-gray-900: #211e1d;
+  --color-success: #16835d;
+  --color-error: #c82e3a;
+  --font-primary: Inter, "Segoe UI", Arial, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 3px 12px rgba(39, 26, 22, 0.06);
+  --shadow-md: 0 14px 35px rgba(39, 26, 22, 0.1);
+  --color-primary: #ae2026;
+  --color-secondary: #e74b37;
+  --color-background: #fff9f6;
+  --color-surface: #fff;
+  --color-text: #292524;
+  --color-accent: #ffd87b;
+}
+
+/* FOOD - Red / Crimson */
+[data-service="food"] {
+  --color-primary: #bf2029;
+  --color-secondary: #f05a3d;
+  --color-background: #fff7f2;
+  --color-surface: #fff;
+  --color-text: #2a1e1b;
+  --color-accent: #ffd36b;
+}
+
+[data-service="quick-commerce"] {
+  --color-primary: #5919bd;
+  --color-secondary: #8b5bea;
+  --color-background: #f8f4ff;
+  --color-surface: #fff;
+  --color-text: #211938;
+  --color-accent: #cfc0ff;
+}
+
+[data-service="lifestyle"] {
+  --color-primary: #c71969;
+  --color-secondary: #ef5c9d;
+  --color-background: #fff5f9;
+  --color-surface: #fff;
+  --color-text: #2b1d27;
+  --color-accent: #ffc1dc;
+}
