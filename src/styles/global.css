@@ -160,31 +160,36 @@ h1, h2, h3 { font-family: Inter, "Segoe UI", Arial, sans-serif; letter-spacing: 
 .benefit-item small { margin-top: 3px; color: #8b827e; font-size: 9px; }
 .home-products { margin-bottom: 49px; }
 .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+.load-more-button { display: block; width: fit-content; margin: 18px auto 0; }
 /*
  * grid-auto: used by Search and Wishlist pages where the product count is dynamic.
  * Uses auto-fill (not auto-fit) so empty tracks are retained, preventing a single
  * card from stretching to full width.  The explicit max-width cap on each card
  * ensures cards never grow beyond a natural card size even when columns are wide.
  */
-.product-grid.grid-auto { grid-template-columns: repeat(auto-fill, minmax(205px, 240px)); gap: 15px; }
-.product-grid.grid-auto .product-card { max-width: 240px; }
-.product-card { min-width: 0; overflow: hidden; border: 1px solid #eee9e6; border-radius: 17px; background: #fff; transition: transform .2s, box-shadow .2s; }
+.product-grid.grid-auto { grid-template-columns: repeat(auto-fill, minmax(190px, 220px)); gap: 13px; }
+.product-grid.grid-auto .product-card { max-width: 220px; }
+.product-card { min-width: 0; overflow: hidden; border: 1px solid #eee9e6; border-radius: 15px; background: #fff; transition: transform .2s, box-shadow .2s; }
 .product-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
-.product-art { aspect-ratio: 1.18; min-height: 0; position: relative; display: block; overflow: hidden; background: #f3f1ef; }
+.product-art { aspect-ratio: 1.55; min-height: 0; position: relative; display: block; overflow: hidden; background: #f3f1ef; }
 .product-image { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; transition: transform .22s; }
+img.is-loading { background: linear-gradient(90deg, #f3f1ef 25%, #faf9f8 50%, #f3f1ef 75%); background-size: 200% 100%; }
 .image-fallback { display: grid; place-items: center; overflow: hidden; padding: 12px; color: #746e69; background: #f3f1ef; font-size: 12px; text-align: center; }
 .product-card:hover .product-image { transform: scale(1.035); }
 .photo-note { position: absolute; z-index: 2; left: 8px; bottom: 8px; padding: 5px 7px; border-radius: 7px; color: #3b3734; background: rgba(255,255,255,.9); font-size: 8px; font-weight: 700; }
-.product-card-body { padding: 12px 13px 13px; }
+.product-card-body { padding: 9px 11px 11px; }
 .product-vendor { display: block; overflow: hidden; color: #968b86; font-size: 9px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.product-name { display: block; min-height: 37px; margin: 4px 0 6px; color: #302927; font-size: 12px; font-weight: 700; line-height: 1.4; }
+.product-name { display: block; min-height: 0; margin: 3px 0; color: #302927; font-size: 12px; font-weight: 700; line-height: 1.35; }
 .product-name:hover { color: var(--color-primary); }
-.product-card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 11px; padding-top: 9px; border-top: 1px solid #f1edeb; }
+.product-card-description { min-height: 14px; margin: 0; overflow: hidden; color: #817772; font-size: 9px; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }
+.product-delivery-time { width: fit-content; display: flex; align-items: center; gap: 5px; margin-top: 6px; padding: 4px 7px; border-radius: 99px; color: #187a3c; background: #edf8ef; font-size: 9px; font-weight: 700; }
+.product-delivery-time > span { font-size: 7px; }
+.product-card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 7px; padding-top: 7px; border-top: 1px solid #f1edeb; }
 .product-prices { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
 .product-prices strong { color: var(--color-text); font-size: 14px; }
 .product-prices small { color: #8b827e; font-size: 9px; }
-.product-actions { display: flex; gap: 7px; margin-top: 10px; }
-.product-add-button, .product-wishlist-button, .detail-wishlist-button { min-height: 34px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--color-primary), white 73%); border-radius: 10px; color: var(--color-primary); background: #fff; cursor: pointer; font-size: 10px; font-weight: 700; transition: color .18s, background .18s, transform .18s; }
+.product-actions { display: flex; gap: 7px; margin-top: 7px; }
+.product-add-button, .product-wishlist-button, .detail-wishlist-button { min-height: 31px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--color-primary), white 73%); border-radius: 9px; color: var(--color-primary); background: #fff; cursor: pointer; font-size: 10px; font-weight: 700; transition: color .18s, background .18s, transform .18s; }
 .product-add-button { flex: 1; }
 .product-add-button:hover:not(:disabled), .product-wishlist-button:hover, .detail-wishlist-button:hover { color: #fff; background: var(--color-primary); }
 .product-add-button:disabled { border-color: #e8e3e1; color: #a49a95; background: #f4f1ef; cursor: not-allowed; }
@@ -383,8 +388,8 @@ h1, h2, h3 { font-family: Inter, "Segoe UI", Arial, sans-serif; letter-spacing: 
   .landing-hero { min-height: 360px; padding-inline: 5%; }
   .store-hero { min-height: 310px; padding-inline: 5%; }
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .product-grid.grid-auto { grid-template-columns: repeat(auto-fill, minmax(180px, 220px)); }
-  .product-grid.grid-auto .product-card { max-width: 220px; }
+  .product-grid.grid-auto { grid-template-columns: repeat(auto-fill, minmax(170px, 205px)); }
+  .product-grid.grid-auto .product-card { max-width: 205px; }
   .product-art { min-height: 145px; }
   .product-detail { gap: 35px; }
   .detail-art { min-height: 350px; }

@@ -49,7 +49,7 @@ function CartPage() {
             <section className="cart-items" aria-label={`${store.name} cart items`}>
               {items.map((item) => (
                 <article className="cart-row" key={item.cartItemKey}>
-                  <ProductImage className="cart-item-art" src={item.image} alt={item.meta.imageKind === "product" ? item.name : ""} />
+                  <ProductImage className="cart-item-art" src={item.image} alt={item.name} />
                   <div className="cart-item-copy">
                     <span className="product-vendor">{item.brandOrVendor}</span>
                     <strong>{item.name}</strong>

@@ -56,12 +56,15 @@ export function BenefitsStrip({ benefits, deliveryEta }) {
 
 export function StorefrontCard({ service }) {
   const store = storefronts[service];
-  const productImage = store.products.find((product) => product.image);
 
   return (
     <Link className={`storefront-card storefront-card-${service}`} to={`/${service}`}>
       <div className="storefront-card-art" aria-hidden="true">
-        {productImage && <ProductImage className="storefront-card-photo" src={productImage.image} />}
+        <ProductImage
+          className="storefront-card-photo"
+          src={store.products[0]?.image}
+          alt={`${store.name} catalog imagery`}
+        />
       </div>
       <div className="storefront-card-copy">
         <span className="eyebrow">{store.eyebrow}</span>

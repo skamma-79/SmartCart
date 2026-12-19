@@ -1,37 +1,73 @@
-const photo = (name) => `/images/catalog/${name}`;
+const foodImages = [
+  "/images/food/generated/paneer-tikka-meal.jpg",
+  "/images/food/generated/dal-makhani-jeera-rice.jpg",
+  "/images/food/food-table.webp",
+  "/images/food/vendor-products/the-good-bowl.avif",
+  "/images/food/vendor-products/big-bowl.avif",
+  "/images/food/generated/margherita-pizza.jpg",
+  "/images/food/generated/smash-burger.jpg",
+  "/images/food/vendor-products/burger-singh.avif",
+  "/images/food/food-fries.webp",
+  "/images/food/vendor-products/subway.avif",
+  "/images/food/vendor-products/chinese-wok.avif",
+  "/images/food/vendor-products/momos.avif",
+  "/images/food/generated/fried-rice.jpg",
+  "/images/food/food-dish.webp",
+  "/images/food/generated/chocolate-brownie.jpg",
+  "/images/food/vendor-products/premium-cake.avif",
+  "/images/food/vendor-products/bakingo.avif",
+  "/images/food/vendor-products/mithaiya.avif",
+  "/images/food/vendor-products/ghar-ka-swad.avif",
+  "/images/food/vendor-products/parntha.avif",
+  "/images/food/food-rice.webp",
+  "/images/food/vendor-products/kfc.avif",
+  "/images/food/vendor-products/greenr-cafe.avif",
+  "/images/food/food-salad.webp",
+  "/images/food/food-dumplings.webp",
+  "/images/food/vendor-products/chawala-s-resturent.avif",
+  "/images/food/vendor-products/ganesh-bojnalay.avif",
+  "/images/food/vendor-products/dominoz-pizza.avif",
+  "/images/food/vendor-products/taco-bell.avif",
+  "/images/food/food-noodles.webp",
+  "/images/food/vendor-products/sandwich.avif",
+  "/images/food/vendor-products/burgjoy.avif",
+  "/images/food/vendor-products/la-pino-s-pizza.avif",
+  "/images/food/food-burger.webp",
+  "/images/food/landing-pizza.webp",
+  "/images/food/food-dessert.webp",
+  "/images/food/food-12.avif",
+  "/images/food/food-bakery.webp",
+  "/images/food/vendor-products/natural-ice-cream.avif",
+  "/images/food/vendor-products/kings-kulfi.avif",
+  "/images/food/vendor-products/choco-cake.avif",
+  "/images/food/vendor-products/mcdonals.avif",
+  "/images/food/vendor-products/burger-king.avif",
+  "/images/food/vendor-products/mccafe.avif",
+  "/images/food/vendor-products/startbucks.avif",
+];
 
-const productPhotos = {
-  "food-01": photo("food-salad.webp"),
-  "food-02": photo("food-table.webp"),
-  "food-03": photo("food-rice.webp"),
-  "food-04": photo("food-dish.webp"),
-  "food-05": photo("food-salad.webp"),
-  "food-06": photo("food-pizza.webp"),
-  "food-07": photo("food-burger.webp"),
-  "food-08": photo("food-burger.webp"),
-  "food-09": photo("food-fries.webp"),
-  "food-11": photo("food-noodles.webp"),
-  "food-12": photo("food-dumplings.webp"),
-  "food-15": photo("food-dessert.webp"),
-  "food-16": photo("food-dessert.webp"),
-  "food-17": photo("food-bakery.webp"),
-  "food-18": photo("food-dessert.webp"),
-  "qc-01": photo("qc-produce.webp"),
-  "qc-02": photo("qc-fruit.webp"),
-  "qc-03": photo("qc-produce.webp"),
-  "qc-05": photo("qc-produce.webp"),
-  "qc-13": photo("nutella-3017620422003.jpg"),
-  "qc-14": photo("food-table.webp"),
-  "life-01": photo("lifestyle-knit.webp"),
-  "life-02": photo("lifestyle-shirt.webp"),
-  "life-04": photo("lifestyle-sneakers.webp"),
-  "life-06": photo("lifestyle-headphones.webp"),
-  "life-07": photo("lifestyle-earbuds.webp"),
-  "life-08": photo("lifestyle-watch.webp"),
-  "life-11": photo("lifestyle-skincare.webp"),
-  "life-12": photo("lifestyle-beauty.webp"),
-  "life-13": photo("lifestyle-beauty.webp"),
-  "life-18": photo("lifestyle-sunglasses.webp"),
-};
+const missingIds = [
+  ...Array.from({ length: 45 }, (_, index) => `food-${String(index + 1).padStart(2, "0")}`),
+  ...Array.from({ length: 55 }, (_, index) => `qc-${String(index + 1).padStart(2, "0")}`),
+  ...Array.from({ length: 45 }, (_, index) => `life-${String(index + 1).padStart(2, "0")}`),
+];
+
+const productPhotos = Object.fromEntries(missingIds.map((id) => [id, null]));
+foodImages.forEach((image, index) => {
+  productPhotos[`food-${String(index + 1).padStart(2, "0")}`] = image;
+});
+productPhotos["qc-13"] = "/images/quick-commerce/nutella-3017620422003.jpg";
+
+for (let index = 1; index <= 55; index += 1) {
+  const id = `qc-${String(index).padStart(2, "0")}`;
+  if (id !== "qc-13") {
+    productPhotos[id] = `/images/quick-commerce/generated/${id}.jpg`;
+  }
+}
+
+for (let index = 1; index <= 45; index += 1) {
+  const id = `life-${String(index).padStart(2, "0")}`;
+  productPhotos[id] = `/images/lifestyle/generated/${id}.jpg`;
+}
 
 export default productPhotos;

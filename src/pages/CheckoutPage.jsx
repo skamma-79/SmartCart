@@ -245,7 +245,7 @@ function CheckoutPage() {
               <article className="checkout-summary-item" key={item.cartItemKey}>
                 <ProductImage
                   src={item.image}
-                  alt={item.meta.imageKind === "product" ? item.name : ""}
+                  alt={item.name}
                 />
                 <div>
                   <strong>{item.name}</strong>

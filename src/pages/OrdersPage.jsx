@@ -77,7 +77,7 @@ function OrdersPage() {
               <div className="order-products">
                 {order.items.map((item) => (
                   <div className="order-product-row" key={item.cartItemKey}>
-                    <ProductImage src={item.image} alt={item.meta.imageKind === "product" ? item.name : ""} />
+                    <ProductImage src={item.image} alt={item.name} />
                     <span><strong>{item.name}</strong><small>{item.selectedVariant?.label} · Qty {item.quantity}</small></span>
                     <strong>{formatPrice(item.price * item.quantity)}</strong>
                   </div>

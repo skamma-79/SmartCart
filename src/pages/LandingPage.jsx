@@ -15,9 +15,9 @@ function LandingPage() {
           <div className="landing-trust"><span>✦ Curated for your day</span><span>◷ Delivery that fits your life</span></div>
         </div>
         <div className="landing-hero-visual" aria-hidden="true">
-          <ProductImage className="landing-photo landing-photo-main" src="/images/catalog/food-pizza.webp" />
-          <ProductImage className="landing-photo landing-photo-produce" src="/images/catalog/qc-fruit.webp" />
-          <ProductImage className="landing-photo landing-photo-style" src="/images/catalog/lifestyle-shirt.webp" />
+          <ProductImage className="landing-photo landing-photo-main" src="/images/food/landing-pizza.webp" />
+          <ProductImage className="landing-photo landing-photo-produce" src="/images/quick-commerce/landing-fruit.webp" />
+          <ProductImage className="landing-photo landing-photo-style" src="/images/lifestyle/landing-shirt.webp" />
         </div>
       </section>
 

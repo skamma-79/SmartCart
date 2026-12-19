@@ -1,0 +1,220 @@
+{
+  "scope": "Catalog state immediately before the image-system rebuild",
+  "productCounts": {
+    "food": 45,
+    "quick-commerce": 55,
+    "lifestyle": 45,
+    "total": 145
+  },
+  "duplicateProductIds": [],
+  "duplicateProductNames": [],
+  "duplicateProductRecords": [],
+  "missingImagePaths": [],
+  "brokenLocalImagePaths": [],
+  "repeatedImageAssignmentGroups": [
+    {
+      "imagePath": "/images/catalog/food-salad.webp",
+      "assignments": [
+        ["food-01", "Paneer Tikka Meal"],
+        ["food-05", "Lucknowi Veg Biryani"]
+      ]
+    },
+    {
+      "imagePath": "/images/catalog/food-rice.webp",
+      "assignments": [
+        ["food-03", "Rajasthani Veg Thali"],
+        ["food-19", "Kadhai Paneer & Naan"],
+        ["food-20", "Amritsari Chole Bhature"],
+        ["food-21", "Rajma Chawal"],
+        ["food-22", "Hyderabadi Chicken Biryani"],
+        ["food-23", "Palak Paneer Bowl"],
+        ["food-24", "Masala Dosa"],
+        ["food-25", "Idli Sambar"],
+        ["food-26", "Keema Pav"],
+        ["food-27", "Vegetable Pulao"]
+      ]
+    },
+    {
+      "imagePath": "/images/catalog/food-pizza.webp",
+      "assignments": [
+        ["food-06", "Classic Margherita Pizza"],
+        ["food-10", "Tandoori Paneer Wrap"],
+        ["food-28", "Chicken Pepperoni Pizza"],
+        ["food-29", "Chicken Kebab Roll"],
+        ["food-30", "Penne Arrabbiata"],
+        ["food-31", "Grilled Chicken Sandwich"],
+        ["food-32", "Veg Loaded Nachos"],
+        ["food-33", "Cheese Garlic Bread"],
+        ["food-34", "Crispy Corn"]
+      ]
+    },
+    {
+      "imagePath": "/images/catalog/food-burger.webp",
+      "assignments": [
+        ["food-07", "Smash-Style Burger"],
+        ["food-08", "Crispy Aloo Tikki Burger"]
+      ]
+    },
+    {
+      "imagePath": "/images/catalog/food-noodles.webp",
+      "assignments": [
+        ["food-11", "Chilli Garlic Hakka Noodles"],
+        ["food-13", "Wok Tossed Fried Rice"],
+        ["food-14", "Honey Chilli Potato"],
+        ["food-35", "Chicken Momos"],
+        ["food-36", "Schezwan Fried Rice"],
+        ["food-37", "Spring Rolls"],
+        ["food-38", "Veg Manchurian"],
+        ["food-39", "Chicken Hakka Noodles"],
+        ["food-40", "Paneer Chilli"],
+        ["food-41", "Veg Chow Mein"]
+      ]
+    },
+    {
+      "imagePath": "/images/catalog/food-dessert.webp",
+      "assignments": [
+        ["food-15", "Chocolate Fudge Brownie"],
+        ["food-16", "Baked Blueberry Cheesecake"],
+        ["food-18", "Gulab Jamun"],
+        ["food-42", "Chocolate Chip Cookie"],
+        ["food-43", "Red Velvet Pastry"],
+        ["food-44", "Baked Chocolate Donut"],
+        ["food-45", "Rasmalai"]
+      ]
+    },
+    {
+      "imagePath": "/images/catalog/qc-produce.webp",
+      "assignments": [
+        ["qc-01", "Tomatoes"],
+        ["qc-03", "Baby Spinach"],
+        ["qc-04", "Bananas"],
+        ["qc-05", "Hass Avocados"],
+        ["qc-06", "Whole Wheat Atta"],
+        ["qc-07", "Aged Basmati Rice"],
+        ["qc-08", "Whole Masoor Dal"],
+        ["qc-09", "Sunflower Oil"],
+        ["qc-10", "Sugar"],
+        ["qc-19", "Broccoli"],
+        ["qc-20", "Carrots"],
+        ["qc-21", "Green Capsicum"],
+        ["qc-22", "Potatoes"],
+        ["qc-23", "Onions"],
+        ["qc-24", "Cucumber"],
+        ["qc-25", "Strawberries"],
+        ["qc-26", "Pomegranate"],
+        ["qc-27", "Coriander"],
+        ["qc-28", "Tender Coconut"],
+        ["qc-29", "Toor Dal"],
+        ["qc-30", "Brown Bread"],
+        ["qc-31", "Milk"],
+        ["qc-32", "Eggs"],
+        ["qc-33", "Plain Curd"],
+        ["qc-34", "Paneer"],
+        ["qc-35", "Salt"],
+        ["qc-36", "Coffee Powder"],
+        ["qc-37", "Poha"],
+        ["qc-38", "Tea"]
+      ]
+    },
+    {
+      "imagePath": "/images/catalog/food-table.webp",
+      "assignments": [
+        ["food-02", "Dal Makhani & Jeera Rice"],
+        ["qc-11", "Potato Chips"],
+        ["qc-12", "Cold Coffee"],
+        ["qc-14", "Orange Juice"],
+        ["qc-39", "Masala Peanuts"],
+        ["qc-40", "Chocolate Cookies"],
+        ["qc-41", "Apple Juice"],
+        ["qc-42", "Packaged Water"],
+        ["qc-43", "Salted Popcorn"],
+        ["qc-44", "Green Tea"],
+        ["qc-45", "Mango Drink"],
+        ["qc-46", "Chocolate Wafers"]
+      ]
+    },
+    {
+      "imagePath": "/images/catalog/qc-cleaning.jpg",
+      "assignments": [
+        ["qc-15", "Dish Soap"],
+        ["qc-16", "Laundry Liquid"],
+        ["qc-17", "Multi-Surface Cleaner"],
+        ["qc-18", "Facial Tissues"],
+        ["qc-47", "Floor Cleaner"],
+        ["qc-48", "Toilet Cleaner"],
+        ["qc-49", "Garbage Bags"],
+        ["qc-50", "Kitchen Wipes"],
+        ["qc-51", "Handwash"],
+        ["qc-52", "Dishwash Scrubbers"],
+        ["qc-53", "Paper Napkins"],
+        ["qc-54", "Room Freshener"],
+        ["qc-55", "Glass Cleaner"]
+      ]
+    },
+    {
+      "imagePath": "/images/catalog/lifestyle-shirt.webp",
+      "assignments": [
+        ["life-02", "Linen Blend Day Shirt"],
+        ["life-03", "Easy Days Cotton Kurta"],
+        ["life-05", "Soft Pleat Midi Dress"],
+        ["life-19", "Relaxed Denim Shirt"],
+        ["life-20", "Everyday Joggers"],
+        ["life-21", "Block Print Cotton Kurti"],
+        ["life-22", "Classic Leather Belt"],
+        ["life-23", "Striped Polo T-Shirt"],
+        ["life-24", "Cotton Summer Shorts"],
+        ["life-25", "Wrap Floral Dress"],
+        ["life-26", "Formal Oxford Shoes"],
+        ["life-27", "Lightweight Rain Jacket"]
+      ]
+    },
+    {
+      "imagePath": "/images/catalog/lifestyle-headphones.webp",
+      "assignments": [
+        ["life-06", "Everyday Wireless Headphones"],
+        ["life-09", "Mini Bluetooth Speaker"],
+        ["life-10", "Slim Power Bank"],
+        ["life-28", "Compact Desk Speaker"],
+        ["life-29", "Fitness Activity Band"],
+        ["life-30", "Noise Control Earbuds"],
+        ["life-31", "USB-C Wall Charger"],
+        ["life-32", "Digital Alarm Clock"],
+        ["life-33", "Wireless Mouse"],
+        ["life-34", "Foldable Phone Stand"]
+      ]
+    },
+    {
+      "imagePath": "/images/catalog/lifestyle-beauty.webp",
+      "assignments": [
+        ["life-12", "Daily Dew Sunscreen SPF 50"],
+        ["life-13", "Barrier Care Moisturizer"],
+        ["life-14", "Nourish & Shine Shampoo"],
+        ["life-35", "Gentle Foaming Cleanser"],
+        ["life-36", "Rose Lip Balm"],
+        ["life-37", "Herbal Hair Oil"],
+        ["life-38", "Hydrating Sheet Mask"],
+        ["life-39", "Daily Body Lotion"],
+        ["life-40", "Volumizing Mascara"],
+        ["life-41", "Nourishing Hand Cream"]
+      ]
+    },
+    {
+      "imagePath": "/images/catalog/lifestyle-sunglasses.webp",
+      "assignments": [
+        ["life-15", "Weekend Everyday Tote"],
+        ["life-16", "Minimal Everyday Watch"],
+        ["life-17", "City Daypack"],
+        ["life-18", "Classic Sun Frames"],
+        ["life-42", "Slim Card Holder"],
+        ["life-43", "Canvas Travel Sling"],
+        ["life-44", "Round Metal Frames"],
+        ["life-45", "Lightweight Travel Umbrella"]
+      ]
+    }
+  ],
+  "summary": {
+    "uniqueRepeatedImagePaths": 13,
+    "productRecordsUsingThoseRepeatedPaths": 134,
+    "exactImageRelevance": "Not verified; files existed, but mapping was generic or category fallback imagery."
+  }
+}

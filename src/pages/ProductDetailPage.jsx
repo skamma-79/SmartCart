@@ -87,9 +87,8 @@ function ProductDetailPage() {
           <ProductImage
             className="detail-image"
             src={product.image}
-            alt={product.meta.imageKind === "representative" ? `${product.name}, representative photo` : product.name}
+            alt={product.name}
           />
-          {product.meta.imageKind === "representative" && <span className="photo-note">Representative photo</span>}
         </div>
         <div className="detail-copy">
           <span className="eyebrow">{product.brandOrVendor}</span>

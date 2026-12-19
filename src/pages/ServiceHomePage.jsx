@@ -10,21 +10,21 @@ import { BenefitsStrip, CategoryTiles, SectionHeading } from "./PageParts";
    FOOD MENU STRIP — "What's on your mind?"
 ───────────────────────────────────────────── */
 const FOOD_MENU_ITEMS = [
-  { label: "Biryani",      image: "/images/menu/Biryani.avif",         slug: "indian-meals-thalis" },
+  { label: "Biryani",      image: "/images/menu/Biryani.avif",         slug: "indian-meals" },
   { label: "Burgers",      image: "/images/menu/Burgar.avif",          slug: "fast-food" },
   { label: "Cakes",        image: "/images/menu/Cakes.avif",           slug: "bakery-desserts" },
-  { label: "Chinese",      image: "/images/menu/Chinees.avif",         slug: "chinese-street-food" },
+  { label: "Chinese",      image: "/images/menu/Chinees.avif",         slug: "street-food" },
   { label: "Coffee",       image: "/images/menu/Coffie.avif",          slug: "bakery-desserts" },
   { label: "Dessert",      image: "/images/menu/Dessart.avif",         slug: "bakery-desserts" },
-  { label: "Dosa",         image: "/images/menu/Dosa.avif",            slug: "indian-meals-thalis" },
-  { label: "Idli",         image: "/images/menu/Idli.avif",            slug: "indian-meals-thalis" },
-  { label: "Noodles",      image: "/images/menu/Noodles.avif",         slug: "chinese-street-food" },
-  { label: "North Indian", image: "/images/menu/North Indian.avif",    slug: "indian-meals-thalis" },
-  { label: "Parantha",     image: "/images/menu/Parantha.avif",        slug: "indian-meals-thalis" },
+  { label: "Dosa",         image: "/images/menu/Dosa.avif",            slug: "indian-meals" },
+  { label: "Idli",         image: "/images/menu/Idli.avif",            slug: "indian-meals" },
+  { label: "Noodles",      image: "/images/menu/Noodles.avif",         slug: "street-food" },
+  { label: "North Indian", image: "/images/menu/North Indian.avif",    slug: "indian-meals" },
+  { label: "Parantha",     image: "/images/menu/Parantha.avif",    slug: "indian-meals" },
   { label: "Pasta",        image: "/images/menu/Pasta.avif",           slug: "fast-food" },
   { label: "Pizza",        image: "/images/menu/Pizzas.avif",          slug: "fast-food" },
   { label: "Rolls",        image: "/images/menu/Rolls.avif",           slug: "fast-food" },
-  { label: "South Indian", image: "/images/menu/South.avif",           slug: "indian-meals-thalis" },
+  { label: "South Indian", image: "/images/menu/South.avif",           slug: "indian-meals" },
 ];
 
 const AUTO_INTERVAL = 30;
@@ -174,7 +174,7 @@ const RESTAURANTS = [
     deliveryTime: "25–35 mins",
     cuisines: "Chinese, Asian, Noodles",
     area: "Sodala",
-    slug: "chinese-street-food",
+    slug: "street-food",
   },
   {
     name: "The Good Bowl",
@@ -183,7 +183,7 @@ const RESTAURANTS = [
     deliveryTime: "30–40 mins",
     cuisines: "Biryani, North Indian, Thali",
     area: "Jhotwara",
-    slug: "indian-meals-thalis",
+    slug: "indian-meals",
   },
 ];
 
@@ -343,9 +343,7 @@ function ServiceHomePage() {
           <ProductImage
             className="hero-product-image"
             src={firstProduct.image}
-            alt={firstProduct.meta.imageKind === "representative"
-              ? `${firstProduct.name}, representative photo`
-              : firstProduct.name}
+            alt={firstProduct.name}
           />
         </div>
       </section>

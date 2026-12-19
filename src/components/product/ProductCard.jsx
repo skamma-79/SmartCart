@@ -18,6 +18,14 @@ function ProductCard({ product, service: serviceProp, moveToCart = false }) {
     ) ?? 0,
   );
   const defaultVariant = product.variants[0];
+  const description = service === "food"
+    ? [
+      product.meta.dietaryType === "veg" ? "Vegetarian" : "Non-vegetarian",
+      product.meta.unit,
+    ].filter(Boolean).join(" · ")
+    : service === "quick-commerce"
+      ? [product.meta.productType, product.meta.unit].filter(Boolean).join(" · ")
+      : [product.meta.unit, product.meta.material].filter(Boolean).join(" · ");
 
   function handleAdd() {
     dispatch(addToCart({
@@ -46,14 +54,20 @@ function ProductCard({ product, service: serviceProp, moveToCart = false }) {
         <ProductImage
           className="product-image"
           src={product.image}
-          alt={product.meta.imageKind === "representative" ? `${product.name}, representative photo` : product.name}
+          alt={product.name}
           loading="lazy"
         />
-        {product.meta.imageKind === "representative" && <span className="photo-note">Representative photo</span>}
       </Link>
       <div className="product-card-body">
         <div className="product-vendor">{product.brandOrVendor}</div>
         <Link className="product-name" to={`/${service}/product/${product.id}`}>{product.name}</Link>
+        <p className="product-card-description">{description}</p>
+        {service === "food" && (
+          <div className="product-delivery-time" aria-label={`Sample delivery time ${product.meta.sampleDeliveryMinutes} minutes`}>
+            <span aria-hidden="true">●</span>
+            Sample ETA · {product.meta.sampleDeliveryMinutes} min
+          </div>
+        )}
         <div className="product-card-bottom">
           <div className="product-prices">
             <strong>₹{product.price.toLocaleString("en-IN")}</strong>
