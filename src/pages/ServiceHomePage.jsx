@@ -1,9 +1,78 @@
+import { useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import storefronts from "../data/storefronts";
 import serviceConfig from "../config/serviceConfig";
 import ProductGrid from "../components/product/ProductGrid";
 import ProductImage from "../components/common/ProductImage";
 import { BenefitsStrip, CategoryTiles, SectionHeading } from "./PageParts";
+
+// Food menu categories shown in the "What's on your mind?" strip
+const FOOD_MENU_ITEMS = [
+  { label: "Dessert",      image: "/images/catalog/food-dessert.webp",   slug: "bakery-desserts" },
+  { label: "Bakery",       image: "/images/catalog/food-bakery.webp",    slug: "bakery-desserts" },
+  { label: "Biryani",      image: "/images/catalog/food-rice.webp",      slug: "indian-meals-thalis" },
+  { label: "South Indian", image: "/images/catalog/food-dish.webp",      slug: "indian-meals-thalis" },
+  { label: "Rolls",        image: "/images/catalog/food-noodles.webp",   slug: "fast-food" },
+  { label: "Pizza",        image: "/images/catalog/food-pizza.webp",     slug: "fast-food" },
+  { label: "Burgers",      image: "/images/catalog/food-burger.webp",    slug: "fast-food" },
+  { label: "Chinese",      image: "/images/catalog/food-dumplings.webp", slug: "chinese-street-food" },
+  { label: "Salad",        image: "/images/catalog/food-salad.webp",     slug: "indian-meals-thalis" },
+  { label: "Fries",        image: "/images/catalog/food-fries.webp",     slug: "fast-food" },
+];
+
+function FoodMenuStrip({ service }) {
+  const scrollRef = useRef(null);
+
+  function scroll(direction) {
+    if (!scrollRef.current) return;
+    scrollRef.current.scrollBy({ left: direction * 320, behavior: "smooth" });
+  }
+
+  return (
+    <div className="food-menu-strip-wrapper">
+      <div className="food-menu-strip-header">
+        <h2 className="food-menu-strip-title">What&rsquo;s on your mind?</h2>
+        <div className="food-menu-strip-nav">
+          <button
+            className="food-menu-nav-btn"
+            type="button"
+            onClick={() => scroll(-1)}
+            aria-label="Scroll left"
+          >
+            ←
+          </button>
+          <button
+            className="food-menu-nav-btn"
+            type="button"
+            onClick={() => scroll(1)}
+            aria-label="Scroll right"
+          >
+            →
+          </button>
+        </div>
+      </div>
+      <div className="food-menu-strip-track" ref={scrollRef}>
+        {FOOD_MENU_ITEMS.map((item) => (
+          <Link
+            key={item.label}
+            className="food-menu-item"
+            to={`/${service}/category/${item.slug}`}
+          >
+            <div className="food-menu-plate">
+              <img
+                src={item.image}
+                alt={item.label}
+                className="food-menu-img"
+                loading="lazy"
+              />
+            </div>
+            <span className="food-menu-label">{item.label}</span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function ServiceHomePage() {
   const { service } = useParams();
@@ -36,17 +105,21 @@ function ServiceHomePage() {
         </div>
       </section>
 
-      <section className="promo-categories">
-        <div className="promo-card">
-          <span className="promo-label">A little something special</span>
-          <strong>{store.promo}</strong>
-          <p>{store.promoCaption}</p>
-        </div>
-        <div className="category-preview">
-          <span className="eyebrow">Find your kind of good</span>
-          <CategoryTiles service={service} categories={store.categories} />
-        </div>
-      </section>
+      {service === "food" ? (
+        <FoodMenuStrip service={service} />
+      ) : (
+        <section className="promo-categories">
+          <div className="promo-card">
+            <span className="promo-label">A little something special</span>
+            <strong>{store.promo}</strong>
+            <p>{store.promoCaption}</p>
+          </div>
+          <div className="category-preview">
+            <span className="eyebrow">Find your kind of good</span>
+            <CategoryTiles service={service} categories={store.categories} />
+          </div>
+        </section>
+      )}
 
       <BenefitsStrip benefits={store.benefits} deliveryEta={config.deliveryEta} />
 
