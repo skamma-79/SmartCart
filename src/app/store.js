@@ -81,7 +81,11 @@ const loadPersistedState = () => {
 
     const validateOrder = (order, service) => {
       try {
-        return assertDemoOrder(service, order);
+        const validated = assertDemoOrder(service, order);
+        // Preserve deliveryAddress if it was stored
+        return order.deliveryAddress
+          ? { ...validated, deliveryAddress: order.deliveryAddress }
+          : validated;
       } catch {
         return null;
       }

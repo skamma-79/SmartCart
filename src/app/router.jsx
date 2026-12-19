@@ -1,9 +1,12 @@
-
 import { createBrowserRouter, Navigate } from "react-router-dom";
 
 import AppShell from "../components/layout/AppShell";
 import ServiceGuard from "../components/layout/ServiceGuard";
+import ProtectedRoute from "../components/layout/ProtectedRoute";
 import LandingPage from "../pages/LandingPage";
+import LoginPage from "../pages/LoginPage";
+import SignupPage from "../pages/SignupPage";
+import ProfilePage from "../pages/ProfilePage";
 import ServiceHomePage from "../pages/ServiceHomePage";
 import CategoryListingPage from "../pages/CategoryListingPage";
 import ProductDetailPage from "../pages/ProductDetailPage";
@@ -19,13 +22,44 @@ const router = createBrowserRouter([
     path: "/",
     element: <AppShell />,
     children: [
+      // --- Auth routes (public) ---
       {
-        index: true,
-        element: <LandingPage />,
+        path: "login",
+        element: <LoginPage />,
       },
       {
+        path: "signup",
+        element: <SignupPage />,
+      },
+
+      // --- Landing (requires login) ---
+      {
+        index: true,
+        element: (
+          <ProtectedRoute>
+            <LandingPage />
+          </ProtectedRoute>
+        ),
+      },
+
+      // --- Profile (requires login) ---
+      {
+        path: "profile",
+        element: (
+          <ProtectedRoute>
+            <ProfilePage />
+          </ProtectedRoute>
+        ),
+      },
+
+      // --- Service routes (all protected) ---
+      {
         path: ":service",
-        element: <ServiceGuard />,
+        element: (
+          <ProtectedRoute>
+            <ServiceGuard />
+          </ProtectedRoute>
+        ),
         children: [
           {
             index: true,
@@ -72,7 +106,7 @@ const router = createBrowserRouter([
       {
         path: "*",
         element: <Navigate to="/" replace />,
-      }
+      },
     ],
   },
 ]);

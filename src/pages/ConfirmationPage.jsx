@@ -60,7 +60,18 @@ function ConfirmationPage() {
           <span><small>Payment option</small><strong>{order.paymentMethod} · demo only</strong></span>
           <span><small>Typical delivery</small><strong>{config.deliveryEta}</strong></span>
         </div>
-        <p className="confirmation-customer">{order.customer.name} · {order.customer.address}, {order.customer.city} {order.customer.postalCode}</p>
+        <p className="confirmation-customer">
+          {order.customer.name} &middot;{" "}
+          {order.deliveryAddress
+            ? [
+                order.deliveryAddress.houseNumber,
+                order.deliveryAddress.street,
+                order.deliveryAddress.city,
+                order.deliveryAddress.state,
+                order.deliveryAddress.pinCode,
+              ].filter(Boolean).join(", ")
+            : `${order.customer.address}, ${order.customer.city} ${order.customer.postalCode}`}
+        </p>
         <div className="confirmation-actions">
           <Link className="button button-primary" to={`/${service}/orders`}>View order history</Link>
           <Link className="button button-outline" to={`/${service}`}>Continue shopping</Link>

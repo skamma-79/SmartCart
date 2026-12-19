@@ -160,7 +160,14 @@ h1, h2, h3 { font-family: Inter, "Segoe UI", Arial, sans-serif; letter-spacing: 
 .benefit-item small { margin-top: 3px; color: #8b827e; font-size: 9px; }
 .home-products { margin-bottom: 49px; }
 .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
-.product-grid.grid-auto { grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); }
+/*
+ * grid-auto: used by Search and Wishlist pages where the product count is dynamic.
+ * Uses auto-fill (not auto-fit) so empty tracks are retained, preventing a single
+ * card from stretching to full width.  The explicit max-width cap on each card
+ * ensures cards never grow beyond a natural card size even when columns are wide.
+ */
+.product-grid.grid-auto { grid-template-columns: repeat(auto-fill, minmax(205px, 240px)); gap: 15px; }
+.product-grid.grid-auto .product-card { max-width: 240px; }
 .product-card { min-width: 0; overflow: hidden; border: 1px solid #eee9e6; border-radius: 17px; background: #fff; transition: transform .2s, box-shadow .2s; }
 .product-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
 .product-art { aspect-ratio: 1.18; min-height: 0; position: relative; display: block; overflow: hidden; background: #f3f1ef; }
@@ -376,7 +383,8 @@ h1, h2, h3 { font-family: Inter, "Segoe UI", Arial, sans-serif; letter-spacing: 
   .landing-hero { min-height: 360px; padding-inline: 5%; }
   .store-hero { min-height: 310px; padding-inline: 5%; }
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .product-grid.grid-auto { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .product-grid.grid-auto { grid-template-columns: repeat(auto-fill, minmax(180px, 220px)); }
+  .product-grid.grid-auto .product-card { max-width: 220px; }
   .product-art { min-height: 145px; }
   .product-detail { gap: 35px; }
   .detail-art { min-height: 350px; }
@@ -429,6 +437,7 @@ h1, h2, h3 { font-family: Inter, "Segoe UI", Arial, sans-serif; letter-spacing: 
   .benefit-item { min-height: 56px; padding: 9px 13px; }
   .benefit-icon { width: 31px; height: 31px; }
   .product-grid, .product-grid.grid-auto { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .product-grid.grid-auto .product-card { max-width: none; }
   .product-art { min-height: 0; }
   .product-image { object-fit: cover; }
   .product-card-body { padding: 10px; }
@@ -486,4 +495,252 @@ h1, h2, h3 { font-family: Inter, "Segoe UI", Arial, sans-serif; letter-spacing: 
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* =============================================
+   AUTH PAGES (Login / Signup)
+   ============================================= */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  background: var(--color-background, #fff9f6);
+}
+.auth-card {
+  width: min(420px, 100%);
+  padding: 36px 32px;
+  border: 1px solid #eee8e5;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 10px 32px rgba(39, 26, 22, 0.08);
+}
+.auth-card-wide { width: min(620px, 100%); }
+.auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 20px;
+  color: #231d20;
+  font: 800 22px/1 Manrope, sans-serif;
+  letter-spacing: -1.2px;
+}
+.auth-brand-name { font: inherit; }
+.auth-title {
+  margin: 0 0 6px;
+  color: var(--color-text, #292524);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+.auth-subtitle {
+  margin: 0 0 22px;
+  color: #756d69;
+  font-size: 13px;
+}
+.auth-server-error {
+  margin-bottom: 16px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  color: #9b2a26;
+  background: #fff0ed;
+  font-size: 11px;
+  font-weight: 600;
+}
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  color: #4f4540;
+  font-size: 10px;
+  font-weight: 700;
+}
+.auth-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #e8e1dd;
+  border-radius: 11px;
+  outline: 0;
+  color: #332c29;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 400;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.auth-field input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary), transparent 88%);
+}
+.auth-field input[aria-invalid="true"] { border-color: #c94842; }
+.auth-field-error {
+  color: #ad413d;
+  font-size: 9px;
+  font-weight: 600;
+}
+.auth-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.auth-submit { margin-top: 8px; }
+.auth-switch {
+  margin: 16px 0 0;
+  color: #756d69;
+  font-size: 11px;
+  text-align: center;
+}
+.auth-switch-link { color: var(--color-primary); font-weight: 700; }
+.auth-switch-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.auth-demo-note {
+  margin: 12px 0 0;
+  color: #9b8e88;
+  font-size: 9px;
+  line-height: 1.55;
+  text-align: center;
+}
+.auth-address-toggle { margin: 4px 0 12px; }
+.auth-address-section {
+  margin-bottom: 14px;
+  padding: 16px;
+  border: 1px solid #eee8e5;
+  border-radius: 13px;
+  background: #fdfbf9;
+}
+
+/* =============================================
+   PROFILE PAGE
+   ============================================= */
+.profile-page {
+  min-height: 60vh;
+  padding-top: 36px;
+  padding-bottom: 72px;
+}
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 36px;
+  padding: 22px 24px;
+  border: 1px solid #eee8e5;
+  border-radius: 20px;
+  background: #fff;
+}
+.profile-avatar {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  color: #fff;
+  background: var(--color-primary);
+  font-size: 24px;
+  font-weight: 800;
+}
+.profile-username {
+  margin: 0 0 2px;
+  font-size: 20px;
+  font-weight: 800;
+}
+.profile-email {
+  margin: 0 0 4px;
+  color: #756d69;
+  font-size: 11px;
+}
+.profile-location-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 600;
+}
+.profile-logout {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.profile-section {
+  margin-bottom: 32px;
+  padding: 22px 24px;
+  border: 1px solid #eee8e5;
+  border-radius: 20px;
+  background: #fff;
+}
+.profile-section-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 800;
+}
+.profile-section-desc {
+  margin: 0 0 18px;
+  color: #756d69;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.profile-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+.profile-saved-notice {
+  color: #287850;
+  font-size: 11px;
+  font-weight: 700;
+}
+.profile-storefront-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.profile-demo-note {
+  margin: 0;
+  color: #9b8e88;
+  font-size: 9px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* =============================================
+   HEADER — PROFILE AVATAR BUTTON
+   ============================================= */
+.header-profile { font-size: 14px; }
+.profile-avatar-mini {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--color-primary);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+/* Make delivery-location a clickable link without changing its look */
+a.delivery-location {
+  text-decoration: none;
+  transition: color 0.18s;
+}
+a.delivery-location:hover strong { color: var(--color-primary); }
+
+/* =============================================
+   ADDRESS FIELDS (shared across checkout / profile / signup)
+   ============================================= */
+.address-fields { }  /* inherits .form-grid */
+
+/* =============================================
+   RESPONSIVE — AUTH & PROFILE
+   ============================================= */
+@media (max-width: 680px) {
+  .auth-card { padding: 26px 18px; }
+  .auth-form-row { grid-template-columns: 1fr; gap: 0; }
+  .profile-header { flex-wrap: wrap; }
+  .profile-logout { margin-left: 0; order: 3; }
+  .profile-storefront-links { flex-direction: column; }
+  .profile-storefront-links .button { width: 100%; }
 }

@@ -15,7 +15,12 @@ const ordersSlice = createSlice({
   reducers: {
     addOrder: (state, action) => {
       const { service, order } = action.payload;
-      state[assertService(service)].unshift(assertDemoOrder(service, order));
+      const validatedOrder = assertDemoOrder(service, order);
+      // Re-attach the full structured delivery address if provided (not part of legacy schema)
+      const finalOrder = order.deliveryAddress
+        ? { ...validatedOrder, deliveryAddress: order.deliveryAddress }
+        : validatedOrder;
+      state[assertService(service)].unshift(finalOrder);
     },
 
     clearOrders: (state, action) => {
