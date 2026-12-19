@@ -796,12 +796,13 @@ a.delivery-location:hover strong { color: var(--color-primary); }
   display: flex;
   gap: 10px;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   padding-bottom: 6px;
-  /* Hide scrollbar cross-browser */
+  /* No scroll-snap — auto-drift needs free scrolling */
   scrollbar-width: none;
+  cursor: grab;
 }
+.food-menu-strip-track:active { cursor: grabbing; }
 .food-menu-strip-track::-webkit-scrollbar { display: none; }
 
 /* Each item */

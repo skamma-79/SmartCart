@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import storefronts from "../data/storefronts";
 import serviceConfig from "../config/serviceConfig";
@@ -6,26 +6,77 @@ import ProductGrid from "../components/product/ProductGrid";
 import ProductImage from "../components/common/ProductImage";
 import { BenefitsStrip, CategoryTiles, SectionHeading } from "./PageParts";
 
-// Food menu categories shown in the "What's on your mind?" strip
+// Food menu categories — using your avif images from public/images/menu/
 const FOOD_MENU_ITEMS = [
-  { label: "Dessert",      image: "/images/catalog/food-dessert.webp",   slug: "bakery-desserts" },
-  { label: "Bakery",       image: "/images/catalog/food-bakery.webp",    slug: "bakery-desserts" },
-  { label: "Biryani",      image: "/images/catalog/food-rice.webp",      slug: "indian-meals-thalis" },
-  { label: "South Indian", image: "/images/catalog/food-dish.webp",      slug: "indian-meals-thalis" },
-  { label: "Rolls",        image: "/images/catalog/food-noodles.webp",   slug: "fast-food" },
-  { label: "Pizza",        image: "/images/catalog/food-pizza.webp",     slug: "fast-food" },
-  { label: "Burgers",      image: "/images/catalog/food-burger.webp",    slug: "fast-food" },
-  { label: "Chinese",      image: "/images/catalog/food-dumplings.webp", slug: "chinese-street-food" },
-  { label: "Salad",        image: "/images/catalog/food-salad.webp",     slug: "indian-meals-thalis" },
-  { label: "Fries",        image: "/images/catalog/food-fries.webp",     slug: "fast-food" },
+  { label: "Biryani",      image: "/images/menu/Biryani.avif",         slug: "indian-meals-thalis" },
+  { label: "Burgers",      image: "/images/menu/Burgar.avif",          slug: "fast-food" },
+  { label: "Cakes",        image: "/images/menu/Cakes.avif",           slug: "bakery-desserts" },
+  { label: "Chinese",      image: "/images/menu/Chinees.avif",         slug: "chinese-street-food" },
+  { label: "Coffee",       image: "/images/menu/Coffie.avif",          slug: "bakery-desserts" },
+  { label: "Dessert",      image: "/images/menu/Dessart.avif",         slug: "bakery-desserts" },
+  { label: "Dosa",         image: "/images/menu/Dosa.avif",            slug: "indian-meals-thalis" },
+  { label: "Idli",         image: "/images/menu/Idli.avif",            slug: "indian-meals-thalis" },
+  { label: "Noodles",      image: "/images/menu/Noodles.avif",         slug: "chinese-street-food" },
+  { label: "North Indian", image: "/images/menu/North Indian.avif",    slug: "indian-meals-thalis" },
+  { label: "Parantha",     image: "/images/menu/Parantha.avif",        slug: "indian-meals-thalis" },
+  { label: "Pasta",        image: "/images/menu/Pasta.avif",           slug: "fast-food" },
+  { label: "Pizza",        image: "/images/menu/Pizzas.avif",          slug: "fast-food" },
+  { label: "Rolls",        image: "/images/menu/Rolls.avif",           slug: "fast-food" },
+  { label: "South Indian", image: "/images/menu/South.avif",           slug: "indian-meals-thalis" },
 ];
 
-function FoodMenuStrip({ service }) {
-  const scrollRef = useRef(null);
+// How many pixels to scroll per auto-tick
+const SCROLL_STEP = 150;
+// Interval between auto-scroll ticks (ms)
+const AUTO_INTERVAL = 30;
+// Pause auto-scroll when user hovers (ms to wait before resuming)
+const RESUME_DELAY = 1500;
 
-  function scroll(direction) {
-    if (!scrollRef.current) return;
-    scrollRef.current.scrollBy({ left: direction * 320, behavior: "smooth" });
+function FoodMenuStrip({ service }) {
+  const trackRef = useRef(null);
+  const timerRef = useRef(null);
+  const resumeRef = useRef(null);
+  const [paused, setPaused] = useState(false);
+
+  // Continuous auto-scroll — when end is reached, loop back to start
+  const tick = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (el.scrollLeft >= maxScroll - 2) {
+      // Smooth jump back to start
+      el.scrollTo({ left: 0, behavior: "smooth" });
+    } else {
+      el.scrollLeft += 1; // pixel-by-pixel smooth drift
+    }
+  }, []);
+
+  useEffect(() => {
+    if (paused) {
+      clearInterval(timerRef.current);
+    } else {
+      timerRef.current = setInterval(tick, AUTO_INTERVAL);
+    }
+    return () => clearInterval(timerRef.current);
+  }, [paused, tick]);
+
+  // Pause on hover, resume after delay
+  function handleMouseEnter() {
+    clearTimeout(resumeRef.current);
+    setPaused(true);
+  }
+  function handleMouseLeave() {
+    resumeRef.current = setTimeout(() => setPaused(false), RESUME_DELAY);
+  }
+
+  // Manual nav buttons — scroll by SCROLL_STEP, also briefly pause auto
+  function scrollBy(direction) {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollBy({ left: direction * SCROLL_STEP, behavior: "smooth" });
+    clearTimeout(resumeRef.current);
+    setPaused(true);
+    resumeRef.current = setTimeout(() => setPaused(false), RESUME_DELAY);
   }
 
   return (
@@ -36,7 +87,7 @@ function FoodMenuStrip({ service }) {
           <button
             className="food-menu-nav-btn"
             type="button"
-            onClick={() => scroll(-1)}
+            onClick={() => scrollBy(-1)}
             aria-label="Scroll left"
           >
             ←
@@ -44,26 +95,37 @@ function FoodMenuStrip({ service }) {
           <button
             className="food-menu-nav-btn"
             type="button"
-            onClick={() => scroll(1)}
+            onClick={() => scrollBy(1)}
             aria-label="Scroll right"
           >
             →
           </button>
         </div>
       </div>
-      <div className="food-menu-strip-track" ref={scrollRef}>
-        {FOOD_MENU_ITEMS.map((item) => (
+
+      <div
+        className="food-menu-strip-track"
+        ref={trackRef}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onTouchStart={handleMouseEnter}
+        onTouchEnd={handleMouseLeave}
+      >
+        {/* Render items twice for seamless loop feel */}
+        {[...FOOD_MENU_ITEMS, ...FOOD_MENU_ITEMS].map((item, index) => (
           <Link
-            key={item.label}
+            key={`${item.label}-${index}`}
             className="food-menu-item"
             to={`/${service}/category/${item.slug}`}
+            tabIndex={index >= FOOD_MENU_ITEMS.length ? -1 : 0}
+            aria-hidden={index >= FOOD_MENU_ITEMS.length}
           >
             <div className="food-menu-plate">
               <img
                 src={item.image}
                 alt={item.label}
                 className="food-menu-img"
-                loading="lazy"
+                loading={index < 8 ? "eager" : "lazy"}
               />
             </div>
             <span className="food-menu-label">{item.label}</span>
