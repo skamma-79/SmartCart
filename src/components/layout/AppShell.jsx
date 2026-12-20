@@ -11,6 +11,7 @@ function AppShell() {
   const location = useLocation();
   const routeService = location.pathname.split("/")[1];
   const service = Object.hasOwn(serviceConfig, routeService) ? routeService : null;
+  const isAuthRoute = location.pathname === "/login" || location.pathname === "/signup";
   const title = getPageTitle(location.pathname);
   const cartCount = useSelector((state) =>
     service
@@ -24,11 +25,11 @@ function AppShell() {
 
   return (
     <div className="app-shell" data-service={service ?? "landing"}>
-      <Header service={service} cartCount={cartCount} />
+      {!isAuthRoute && <Header service={service} cartCount={cartCount} />}
       <main className="site-main">
         <Outlet />
       </main>
-      <Footer />
+      {!isAuthRoute && <Footer />}
       {service && <BottomNav service={service} cartCount={cartCount} />}
     </div>
   );
