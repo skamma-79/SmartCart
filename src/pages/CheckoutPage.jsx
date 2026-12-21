@@ -7,8 +7,9 @@ import EmptyState from "../components/common/EmptyState";
 import ProductImage from "../components/common/ProductImage";
 import AddressFields from "../components/common/AddressFields";
 import { clearCart } from "../store/cartSlice";
+import { clearCoupon } from "../store/couponSlice.js";
 import { addOrder } from "../store/ordersSlice";
-import { getOrderTotals } from "../utils/price.js";
+import { getOrderTotals, validateDemoCoupon } from "../utils/price.js";
 import { useAuth } from "../context/useAuth";
 import { emptyAddress } from "../utils/auth";
 import { PageIntro } from "./PageParts";
@@ -45,6 +46,7 @@ function CheckoutPage() {
   const config = serviceConfig[service];
   const store = storefronts[service];
   const items = useSelector((state) => state.cart[service] ?? []);
+  const couponCode = useSelector((state) => state.coupons?.[service] ?? null);
 
   const [paymentMethod, setPaymentMethod] = useState(config.paymentMethods[0]);
   const [fieldErrors, setFieldErrors] = useState({});
@@ -54,8 +56,13 @@ function CheckoutPage() {
   const profileAddress = user?.address ?? emptyAddress();
   const [address, setAddress] = useState(() => ({ ...emptyAddress(), ...profileAddress }));
 
-  const { subtotal, savings, delivery, total } = getOrderTotals(items, service);
+  const totals = getOrderTotals(items, service, couponCode);
+  const { subtotal, savings, couponSavings, totalDiscount, delivery, handling, total } = totals;
+  const handlingConfigured = Number.isFinite(config.handlingFee);
   const hasUnavailableItems = items.some((item) => !item.inStock);
+  const couponValidation = couponCode
+    ? validateDemoCoupon(couponCode, service, subtotal)
+    : null;
 
   if (items.length === 0) {
     return (
@@ -89,6 +96,25 @@ function CheckoutPage() {
           title="Review unavailable items"
           description="Your cart has products that are currently out of stock. Remove them before continuing."
           actionLabel="Review your cart"
+          actionTo={`/${service}/cart`}
+        />
+      </div>
+    );
+  }
+
+  if (couponCode && !couponValidation?.valid) {
+    return (
+      <div className="page-container checkout-page">
+        <PageIntro
+          eyebrow={`${store.name} · demo checkout`}
+          title="Review your demo coupon."
+          description="The cart changed and this demo code no longer meets its rules. Update or remove it in your cart before checkout."
+        />
+        <EmptyState
+          icon="%"
+          title="Demo coupon needs attention"
+          description={couponValidation.error}
+          actionLabel="Return to cart"
           actionTo={`/${service}/cart`}
         />
       </div>
@@ -139,9 +165,13 @@ function CheckoutPage() {
       customer,
       paymentMethod,
       items,
+      couponCode,
       subtotal,
       savings,
+      couponSavings,
+      totalDiscount,
       delivery,
+      handling,
       total,
       // Store full address for display on confirmation/orders pages
       deliveryAddress: { ...address },
@@ -149,6 +179,7 @@ function CheckoutPage() {
 
     dispatch(addOrder({ service, order }));
     dispatch(clearCart({ service }));
+    dispatch(clearCoupon({ service }));
 
     // Persist the used address back to the user profile for future prefill
     updateAddress(address);
@@ -260,12 +291,34 @@ function CheckoutPage() {
             <span>Subtotal</span>
             <strong>{formatPrice(subtotal)}</strong>
           </div>
+          {savings > 0 && (
+            <div className="summary-line summary-savings">
+              <span>MRP savings</span>
+              <strong>−{formatPrice(savings)}</strong>
+            </div>
+          )}
+          {couponSavings > 0 && (
+            <div className="summary-line summary-savings">
+              <span>Demo coupon · {couponCode}</span>
+              <strong>−{formatPrice(couponSavings)}</strong>
+            </div>
+          )}
+          <div className="summary-line summary-savings">
+            <span>Total Discount</span>
+            <strong>−{formatPrice(totalDiscount)}</strong>
+          </div>
           <div className="summary-line">
             <span>Delivery</span>
             <strong>{delivery === 0 ? "Free" : formatPrice(delivery)}</strong>
           </div>
+          {handlingConfigured && (
+            <div className="summary-line">
+              <span>Handling Fee</span>
+              <strong>{handling === 0 ? "Free" : formatPrice(handling)}</strong>
+            </div>
+          )}
           <div className="summary-line summary-total">
-            <span>Payable · demo only</span>
+            <span>Final Payable Amount · demo only</span>
             <strong>{formatPrice(total)}</strong>
           </div>
           <small className="summary-note">

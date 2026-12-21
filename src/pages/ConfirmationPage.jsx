@@ -27,7 +27,7 @@ function ConfirmationPage() {
   if (!order) {
     return (
       <div className="page-container confirmation-page">
-        <EmptyState icon="▤" title="No matching demo order" description="This confirmation may have expired. Your saved orders remain available in this storefront's history." actionLabel="View order history" actionTo={`/${service}/orders`} />
+        <EmptyState headingLevel="h1" icon="▤" title="No matching demo order" description="This confirmation may have expired. Your saved orders remain available in this storefront's history." actionLabel="View order history" actionTo={`/${service}/orders`} />
       </div>
     );
   }
@@ -53,8 +53,12 @@ function ConfirmationPage() {
         </div>
         <div className="confirmation-totals">
           <div className="summary-line"><span>Subtotal</span><strong>{formatPrice(order.subtotal)}</strong></div>
+          {(order.savings ?? 0) > 0 && <div className="summary-line summary-savings"><span>MRP savings</span><strong>−{formatPrice(order.savings)}</strong></div>}
+          {(order.couponSavings ?? 0) > 0 && <div className="summary-line summary-savings"><span>Demo coupon · {order.couponCode}</span><strong>−{formatPrice(order.couponSavings)}</strong></div>}
+          <div className="summary-line summary-savings"><span>Total Discount</span><strong>−{formatPrice(order.totalDiscount ?? order.savings ?? 0)}</strong></div>
           <div className="summary-line"><span>Delivery</span><strong>{order.delivery === 0 ? "Free" : formatPrice(order.delivery)}</strong></div>
-          <div className="summary-line summary-total"><span>Demo total</span><strong>{formatPrice(order.total)}</strong></div>
+          {Number.isFinite(config.handlingFee) && <div className="summary-line"><span>Handling Fee</span><strong>{(order.handling ?? 0) === 0 ? "Free" : formatPrice(order.handling)}</strong></div>}
+          <div className="summary-line summary-total"><span>Final Payable · demo only</span><strong>{formatPrice(order.total)}</strong></div>
         </div>
         <div className="confirmation-details confirmation-delivery-details">
           <span><small>Payment option</small><strong>{order.paymentMethod} · demo only</strong></span>

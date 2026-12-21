@@ -1,21 +1,25 @@
 
 import { configureStore } from "@reduxjs/toolkit";
 
-import cartReducer from "../store/cartSlice";
-import wishlistReducer from "../store/wishlistSlice";
-import ordersReducer from "../store/ordersSlice";
+import cartReducer from "../store/cartSlice.js";
+import couponsReducer from "../store/couponSlice.js";
+import wishlistReducer from "../store/wishlistSlice.js";
+import ordersReducer from "../store/ordersSlice.js";
 import { assertDemoOrder, findCatalogProduct } from "../store/validation.js";
+import demoCoupons from "../data/demoCoupons.js";
 import { createCartItemKey } from "../utils/cartKey.js";
 import { readStorageItem, writeStorageItem } from "../utils/storage.js";
 
-import persistMiddleware from "./persistMiddleware";
+import persistMiddleware from "./persistMiddleware.js";
 
 const STORAGE_KEY = "smartcart_v3_state";
 const services = ["food", "quick-commerce", "lifestyle"];
 
 const emptySection = () => Object.fromEntries(services.map((service) => [service, []]));
+const emptyCoupons = () => Object.fromEntries(services.map((service) => [service, null]));
 const defaultState = () => ({
   cart: emptySection(),
+  coupons: emptyCoupons(),
   wishlist: emptySection(),
   orders: emptySection(),
 });
@@ -93,6 +97,11 @@ const loadPersistedState = () => {
 
     const normalizedState = {
       cart: readSection(parsedData.cart, "cart", validateCartItem),
+      coupons: Object.fromEntries(services.map((service) => {
+        const code = String(parsedData.coupons?.[service] ?? "").trim().toUpperCase();
+        const coupon = demoCoupons[code];
+        return [service, coupon?.services.includes(service) ? code : null];
+      })),
       wishlist: readSection(parsedData.wishlist, "wishlist", validateWishlistItem),
       orders: readSection(parsedData.orders, "orders", validateOrder),
     };
@@ -116,6 +125,7 @@ const loadPersistedState = () => {
 const store = configureStore({
   reducer: {
     cart: cartReducer,
+    coupons: couponsReducer,
     wishlist: wishlistReducer,
     orders: ordersReducer,
   },

@@ -63,7 +63,7 @@ export function StorefrontCard({ service }) {
         <ProductImage
           className="storefront-card-photo"
           src={store.products[0]?.image}
-          alt={`${store.name} catalog imagery`}
+          alt=""
         />
       </div>
       <div className="storefront-card-copy">

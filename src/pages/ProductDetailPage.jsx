@@ -6,6 +6,7 @@ import EmptyState from "../components/common/EmptyState";
 import ProductGrid from "../components/product/ProductGrid";
 import QuantityControl from "../components/common/QuantityControl";
 import ProductImage from "../components/common/ProductImage";
+import { useCartToast } from "../components/common/useCartToast.js";
 import { addToCart } from "../store/cartSlice";
 import { addToWishlist, removeFromWishlist } from "../store/wishlistSlice";
 import { SectionHeading } from "./PageParts";
@@ -15,6 +16,7 @@ function ProductDetailPage() {
   const store = storefronts[service];
   const product = store.products.find((item) => item.id === productId);
   const dispatch = useDispatch();
+  const showCartToast = useCartToast();
   const wishlist = useSelector((state) => state.wishlist[service] ?? []);
   const productKey = `${service}/${productId}`;
   const [selection, setSelection] = useState(() => ({
@@ -29,13 +31,15 @@ function ProductDetailPage() {
   const { variantId, quantity, added } = activeSelection;
 
   if (!product) {
-    return <EmptyState title="We couldn't find that pick" description="It may have moved. There are plenty more things to discover." actionLabel="Back to storefront" actionTo={`/${service}`} />;
+    return <EmptyState headingLevel="h1" title="We couldn't find that pick" description="It may have moved. There are plenty more things to discover." actionLabel="Back to storefront" actionTo={`/${service}`} />;
   }
 
   const selectedVariant = product.variants.find((variant) => variant.id === variantId) ?? product.variants[0];
   const price = selectedVariant.price;
   const isWishlisted = wishlist.some((item) => item.id === product.id);
-  const related = store.products.filter((item) => item.id !== product.id).slice(0, 3);
+  const related = store.products
+    .filter((item) => item.id !== product.id && item.categorySlug === product.categorySlug)
+    .slice(0, 3);
 
   function handleAddToCart() {
     dispatch(addToCart({
@@ -45,6 +49,7 @@ function ProductDetailPage() {
       selectedVariant,
       quantity,
     }));
+    showCartToast({ service, productName: product.name, quantity });
     setSelection({ ...activeSelection, added: true });
   }
 
@@ -82,7 +87,7 @@ function ProductDetailPage() {
   return (
     <div className="page-container product-detail-page">
       <div className="breadcrumbs"><Link to={`/${service}`}>{store.name}</Link><span>/</span><Link to={`/${service}/category/${product.categorySlug}`}>{store.categories.find((item) => item.slug === product.categorySlug)?.name}</Link><span>/</span><span>{product.name}</span></div>
-      <div className="product-detail">
+      <article className="product-detail">
         <div className="detail-art">
           <ProductImage
             className="detail-image"
@@ -151,7 +156,7 @@ function ProductDetailPage() {
           {product.meta.sourceUrl && <p className="source-attribution">Product details: <a href={product.meta.sourceUrl} target="_blank" rel="noreferrer">Open Food Facts</a>.</p>}
           <p className="demo-caption">This prototype shows the product experience. Checkout and payment are demo-only.</p>
         </div>
-      </div>
+      </article>
       <section className="related-products">
         <SectionHeading eyebrow="More to discover" title="You might also like" />
         <ProductGrid products={related} service={service} />

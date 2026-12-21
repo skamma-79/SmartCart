@@ -9,6 +9,10 @@ const initialState = {
   lifestyle: [],
 };
 
+export function selectCartItemQuantity(state, service, cartItemKey) {
+  return state.cart[service]?.find((item) => item.cartItemKey === cartItemKey)?.quantity ?? 0;
+}
+
 function findCartItem(state, service, cartItemKey) {
   assertService(service);
 

@@ -34,7 +34,7 @@ function CategoryListingPage() {
   }, [store.products, slug, searchParamsKey, categoryNames]);
 
   if (!category) {
-    return <EmptyState title="That collection is taking a breather" description="Explore the rest of this storefront instead." actionLabel="Back to storefront" actionTo={`/${service}`} />;
+    return <EmptyState headingLevel="h1" title="That collection is taking a breather" description="Explore the rest of this storefront instead." actionLabel="Back to storefront" actionTo={`/${service}`} />;
   }
 
   return (

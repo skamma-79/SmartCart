@@ -3,19 +3,19 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 import AppShell from "../components/layout/AppShell";
 import ServiceGuard from "../components/layout/ServiceGuard";
 import ProtectedRoute from "../components/layout/ProtectedRoute";
-import LandingPage from "../pages/LandingPage";
-import LoginPage from "../pages/LoginPage";
-import SignupPage from "../pages/SignupPage";
-import ProfilePage from "../pages/ProfilePage";
-import ServiceHomePage from "../pages/ServiceHomePage";
-import CategoryListingPage from "../pages/CategoryListingPage";
-import ProductDetailPage from "../pages/ProductDetailPage";
-import SearchPage from "../pages/SearchPage";
-import WishlistPage from "../pages/WishlistPage";
-import CartPage from "../pages/CartPage";
-import CheckoutPage from "../pages/CheckoutPage";
-import ConfirmationPage from "../pages/ConfirmationPage";
-import OrdersPage from "../pages/OrdersPage";
+
+function lazyPage(importPage, guarded = false) {
+  return async () => {
+    const { default: Page } = await importPage();
+    return {
+      Component: guarded
+        ? function GuardedPage() {
+            return <ProtectedRoute><Page /></ProtectedRoute>;
+          }
+        : Page,
+    };
+  };
+}
 
 const router = createBrowserRouter([
   {
@@ -25,31 +25,23 @@ const router = createBrowserRouter([
       // --- Auth routes (public) ---
       {
         path: "login",
-        element: <LoginPage />,
+        lazy: lazyPage(() => import("../pages/LoginPage")),
       },
       {
         path: "signup",
-        element: <SignupPage />,
+        lazy: lazyPage(() => import("../pages/SignupPage")),
       },
 
       // --- Landing (requires login) ---
       {
         index: true,
-        element: (
-          <ProtectedRoute>
-            <LandingPage />
-          </ProtectedRoute>
-        ),
+        lazy: lazyPage(() => import("../pages/LandingPage"), true),
       },
 
       // --- Profile (requires login) ---
       {
         path: "profile",
-        element: (
-          <ProtectedRoute>
-            <ProfilePage />
-          </ProtectedRoute>
-        ),
+        lazy: lazyPage(() => import("../pages/ProfilePage"), true),
       },
 
       // --- Service routes (all protected) ---
@@ -63,39 +55,39 @@ const router = createBrowserRouter([
         children: [
           {
             index: true,
-            element: <ServiceHomePage />,
+            lazy: lazyPage(() => import("../pages/ServiceHomePage")),
           },
           {
             path: "category/:slug",
-            element: <CategoryListingPage />,
+            lazy: lazyPage(() => import("../pages/CategoryListingPage")),
           },
           {
             path: "product/:productId",
-            element: <ProductDetailPage />,
+            lazy: lazyPage(() => import("../pages/ProductDetailPage")),
           },
           {
             path: "search",
-            element: <SearchPage />,
+            lazy: lazyPage(() => import("../pages/SearchPage")),
           },
           {
             path: "wishlist",
-            element: <WishlistPage />,
+            lazy: lazyPage(() => import("../pages/WishlistPage")),
           },
           {
             path: "cart",
-            element: <CartPage />,
+            lazy: lazyPage(() => import("../pages/CartPage")),
           },
           {
             path: "checkout",
-            element: <CheckoutPage />,
+            lazy: lazyPage(() => import("../pages/CheckoutPage")),
           },
           {
             path: "order-confirmation",
-            element: <ConfirmationPage />,
+            lazy: lazyPage(() => import("../pages/ConfirmationPage")),
           },
           {
             path: "orders",
-            element: <OrdersPage />,
+            lazy: lazyPage(() => import("../pages/OrdersPage")),
           },
           {
             path: "*",

@@ -12,7 +12,7 @@ function LandingPage() {
           <h1>Good finds.<br /><em>Good feeling.</em></h1>
           <p>Meals worth sharing, everyday essentials and little upgrades for your life — all in their own happy place.</p>
           <Link className="button button-primary" to="/food">Start exploring <span aria-hidden="true">↗</span></Link>
-          <div className="landing-trust"><span>✦ Curated for your day</span><span>◷ Delivery that fits your life</span></div>
+          <div className="landing-trust"><span>✦ Sample catalogs for your day</span><span>◷ Food, groceries and lifestyle in one place</span></div>
         </div>
         <div className="landing-hero-visual" aria-hidden="true">
           <ProductImage className="landing-photo landing-photo-main" src="/images/food/landing-pizza.webp" />

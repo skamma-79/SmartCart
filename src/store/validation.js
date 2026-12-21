@@ -1,6 +1,6 @@
 import serviceConfig from "../config/serviceConfig.js";
 import storefronts from "../data/storefronts.js";
-import { getOrderTotals } from "../utils/price.js";
+import { getOrderTotals, validateDemoCoupon } from "../utils/price.js";
 import { createCartItemKey } from "../utils/cartKey.js";
 
 export function assertService(service) {
@@ -104,8 +104,22 @@ export function assertDemoOrder(service, submittedOrder) {
     };
   });
 
-  const { subtotal, savings, delivery, total } = getOrderTotals(items, service);
+  if (
+    submittedOrder.couponCode != null &&
+    !validateDemoCoupon(submittedOrder.couponCode, service, items.reduce(
+      (subtotal, item) => subtotal + item.price * item.quantity,
+      0,
+    )).valid
+  ) {
+    throw new TypeError(`Order coupon is not valid for ${service}.`);
+  }
+
+  const totals = getOrderTotals(items, service, submittedOrder.couponCode ?? null);
+  const { subtotal, savings, delivery, total } = totals;
   const expectedTotals = { subtotal, savings, delivery, total };
+  for (const field of ["couponSavings", "totalDiscount", "handling"]) {
+    if (Object.hasOwn(submittedOrder, field)) expectedTotals[field] = totals[field];
+  }
   const totalsMatch = Object.entries(expectedTotals).every(
     ([field, expected]) => Number.isFinite(submittedOrder[field]) && submittedOrder[field] === expected,
   );
@@ -121,7 +135,11 @@ export function assertDemoOrder(service, submittedOrder) {
     items,
     subtotal,
     savings,
+    couponCode: submittedOrder.couponCode ?? null,
+    couponSavings: totals.couponSavings,
+    totalDiscount: totals.totalDiscount,
     delivery,
+    handling: totals.handling,
     total,
   };
 }

@@ -8,6 +8,7 @@ const persistMiddleware = (store) => (next) => (action) => {
 
   if (
     state.cart === previousState.cart &&
+    state.coupons === previousState.coupons &&
     state.wishlist === previousState.wishlist &&
     state.orders === previousState.orders
   ) {
@@ -16,6 +17,7 @@ const persistMiddleware = (store) => (next) => (action) => {
 
   const dataToSave = {
     cart: state.cart,
+    coupons: state.coupons,
     wishlist: state.wishlist,
     orders: state.orders,
   };

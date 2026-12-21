@@ -1,23 +1,30 @@
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import ProductImage from "../common/ProductImage";
-import { addToCart } from "../../store/cartSlice";
+import QuantityControl from "../common/QuantityControl";
+import { useCartToast } from "../common/useCartToast.js";
+import {
+  addToCart,
+  decrementQuantity,
+  incrementQuantity,
+  selectCartItemQuantity,
+} from "../../store/cartSlice";
 import { addToWishlist, removeFromWishlist } from "../../store/wishlistSlice";
+import { createCartItemKey } from "../../utils/cartKey.js";
 
 function ProductCard({ product, service: serviceProp, moveToCart = false }) {
   const { service: routeService } = useParams();
   const service = serviceProp ?? routeService;
   const dispatch = useDispatch();
+  const showCartToast = useCartToast();
   const isSaved = useSelector((state) =>
     state.wishlist[service]?.some((item) => item.id === product.id) ?? false,
   );
-  const quantityInCart = useSelector((state) =>
-    state.cart[service]?.reduce(
-      (total, item) => item.id === product.id ? total + item.quantity : total,
-      0,
-    ) ?? 0,
-  );
   const defaultVariant = product.variants[0];
+  const cartItemKey = createCartItemKey(product.id, defaultVariant.id);
+  const quantityInCart = useSelector((state) =>
+    selectCartItemQuantity(state, service, cartItemKey),
+  );
   const description = service === "food"
     ? [
       product.meta.dietaryType === "veg" ? "Vegetarian" : "Non-vegetarian",
@@ -34,9 +41,21 @@ function ProductCard({ product, service: serviceProp, moveToCart = false }) {
       selectedVariantId: defaultVariant.id,
       selectedVariant: defaultVariant,
     }));
+    showCartToast({ service, productName: product.name });
 
     if (moveToCart) {
       dispatch(removeFromWishlist({ service, productId: product.id }));
+    }
+  }
+
+  function handleQuantityChange(nextQuantity) {
+    dispatch(
+      nextQuantity > quantityInCart
+        ? incrementQuantity({ service, cartItemKey })
+        : decrementQuantity({ service, cartItemKey }),
+    );
+    if (nextQuantity > quantityInCart) {
+      showCartToast({ service, productName: product.name });
     }
   }
 
@@ -75,23 +94,25 @@ function ProductCard({ product, service: serviceProp, moveToCart = false }) {
           </div>
         </div>
         <div className="product-actions">
-          <button
-            className={`product-add-button${service === "quick-commerce" ? " quick-add-button" : ""}`}
-            type="button"
-            onClick={handleAdd}
-            disabled={!product.inStock}
-            aria-label={
-              moveToCart
-                ? `Move ${product.name} to cart`
-                : service === "quick-commerce" ? `Add ${product.name} to cart` : undefined
-            }
-          >
-            {moveToCart
-              ? "Move to cart"
-              : quantityInCart > 0
-                ? `Add · ${quantityInCart}`
-                : service === "quick-commerce" ? "+" : "Add to cart"}
-          </button>
+          {quantityInCart > 0 ? (
+            <QuantityControl
+              className="card-quantity-control"
+              quantity={quantityInCart}
+              min={0}
+              label={`${product.name} (${defaultVariant.label})`}
+              onChange={handleQuantityChange}
+            />
+          ) : (
+            <button
+              className="product-add-button"
+              type="button"
+              onClick={handleAdd}
+              disabled={!product.inStock}
+              aria-label={moveToCart ? `Move ${product.name} to cart` : `Add ${product.name} to cart`}
+            >
+              {moveToCart ? "Move to cart" : "Add"}
+            </button>
+          )}
           <button
             className={`product-wishlist-button${isSaved ? " is-saved" : ""}`}
             type="button"

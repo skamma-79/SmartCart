@@ -12,12 +12,12 @@ function Footer() {
           </Link>
           <p>Good finds. Good feeling.<br />A little something for every part of your day.</p>
         </div>
-        <div className="footer-links">
+        <nav aria-label="Explore storefronts" className="footer-links">
           <span className="footer-heading">Explore</span>
           {Object.entries(storefronts).map(([key, store]) => (
             <Link key={key} to={`/${key}`}>{store.name}</Link>
           ))}
-        </div>
+        </nav>
         <div className="footer-note">
           <span className="footer-heading">A demo, made for you</span>
           <p>Listings, variants, prices, and availability are sample data unless linked to Open Food Facts. Landing-page Unsplash photos are illustrative; product photos are matched to their listings. If a photo fails to load, SmartCart shows a neutral placeholder. Orders and payments are demo-only.</p>

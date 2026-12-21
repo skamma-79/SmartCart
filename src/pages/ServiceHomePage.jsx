@@ -49,12 +49,20 @@ function FoodMenuStrip({ service }) {
   }, []);
 
   useEffect(() => {
-    if (paused) {
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateAutoScroll = () => {
       clearInterval(timerRef.current);
-    } else {
-      timerRef.current = setInterval(tick, AUTO_INTERVAL);
-    }
-    return () => clearInterval(timerRef.current);
+      if (!paused && !motionPreference.matches) {
+        timerRef.current = setInterval(tick, AUTO_INTERVAL);
+      }
+    };
+
+    updateAutoScroll();
+    motionPreference.addEventListener("change", updateAutoScroll);
+    return () => {
+      clearInterval(timerRef.current);
+      motionPreference.removeEventListener("change", updateAutoScroll);
+    };
   }, [paused, tick]);
 
   function handleMouseEnter() {
@@ -99,7 +107,7 @@ function FoodMenuStrip({ service }) {
             aria-hidden={index >= FOOD_MENU_ITEMS.length}
           >
             <div className="food-menu-plate">
-              <img src={item.image} alt={item.label} className="food-menu-img" loading={index < 8 ? "eager" : "lazy"} />
+            <img src={item.image} alt={item.label} className="food-menu-img" width="110" height="110" loading="lazy" decoding="async" />
             </div>
             <span className="food-menu-label">{item.label}</span>
           </Link>
@@ -263,7 +271,7 @@ function RestaurantChains({ service }) {
         onTouchStart={pause}
         onTouchEnd={resume}
       >
-        {RESTAURANTS.map((r, index) => (
+            {RESTAURANTS.map((r) => (
           <Link
             key={r.name}
             className="restaurant-card"
@@ -271,7 +279,7 @@ function RestaurantChains({ service }) {
           >
             {/* Banner image */}
             <div className="restaurant-card-img-wrap">
-              <img src={r.image} alt={r.name} className="restaurant-card-img" loading={index < 3 ? "eager" : "lazy"} />
+              <img src={r.image} alt={r.name} className="restaurant-card-img" width="280" height="160" loading="lazy" decoding="async" />
             </div>
 
             {/* Info */}
@@ -344,6 +352,8 @@ function ServiceHomePage() {
             className="hero-product-image"
             src={firstProduct.image}
             alt={firstProduct.name}
+            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

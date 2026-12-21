@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import storefronts from "../data/storefronts";
 import EmptyState from "../components/common/EmptyState";
 import ProductImage from "../components/common/ProductImage";
+import { useCartToast } from "../components/common/useCartToast.js";
 import { addToCart } from "../store/cartSlice";
 import { PageIntro } from "./PageParts";
 
@@ -21,6 +22,7 @@ function formatDate(value) {
 function OrdersPage() {
   const { service } = useParams();
   const dispatch = useDispatch();
+  const showCartToast = useCartToast();
   const store = storefronts[service];
   const orders = useSelector((state) => state.orders[service] ?? []);
   const [reorderFeedback, setReorderFeedback] = useState(null);
@@ -53,6 +55,11 @@ function OrdersPage() {
         selectedVariant: variant,
         quantity: item.quantity,
       }));
+    });
+    showCartToast({
+      service,
+      productName: `${productsToAdd.length} order ${productsToAdd.length === 1 ? "item" : "items"}`,
+      message: "Reorder added to cart",
     });
     setReorderFeedback({
       orderId: order.id,
